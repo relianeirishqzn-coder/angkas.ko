@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/themes/default/jquery.mobile-1.4.5.min.css"/>
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+<div data-role="page">
+    <div data-role="header" data-position="fixed">
+        <a href="index.html" class="ui-btn ui-corner-all ui-icon-back ui-btn-icon-left">Back</a>
+        <h1>jQm Form Controls</h1>
+    </div>
+    <div role="main" class="ui-content">
+        <h2>Form Elements</h2>
+        <form onsubmit="return false;">
+            <label for="textinput">Text input: data-clear-btn="true"</label>
+            <input type="text" data-clear-btn="true" name="textinput" id="textinput" value="">
+
+            <label for="textarea-1">Textarea:</label>
+            <textarea name="textarea-1" id="textarea-1"></textarea>
+
+            <label for="number-2">Number: data-clear-btn="true"</label>
+            <input type="number" data-clear-btn="true" name="number-2" id="number-2" value="">
+
+            <label for="date-2">Date: data-clear-btn="true"</label>
+            <input type="date" data-clear-btn="true" name="date-2" value="">
+
+            <label for="password-2">Password: data-clear-btn="true"</label>
+            <input type="password" data-clear-btn="true" name="password-2" id="password-2" value="">
+
+            <label for="flip-checkbox-1">Flip toggle switch checkbox:</label>
+            <input type="checkbox" data-role="flipswitch" name="flip-checkbox-1" id="flip-checkbox-1">
+
+            <div class="ui-field-contain">
+                <label for="select-native-1">Select box/menu:</label>
+                <select name="select-native-1" id="select-native-1">
+                    <option value="1">The 1st Option</option>
+                    <option value="1">The 2nd Option</option>
+                    <option value="1">The 3rd Option</option>
+                    <option value="1">The 4th Option</option>
+                </select>
+            </div>
+
+            <fieldset data-role="controlgroup">
+                <legend>Choose your gender:</legend>
+                <label for="male">Male</label>
+                <input type="radio" name="gender" id="male" value="male">
+                <label for="female">Female</label>
+                <input type="radio" name="gender" id="female" value="female">
+            </fieldset>
+
+            <fieldset data-role="controlgroup">
+                <legend>Choose as many favorite colors as you'd like:</legend>
+                <label for="red">Red</label>
+                <input type="checkbox" name="favcolor" id="red" value="red">
+                <label for="green">Green</label>
+                <input type="checkbox" name="favcolor" id="green" value="green">
+                <label for="blue">Blue</label>
+                <input type="checkbox" name="favcolor" id="blue" value="blue">
+            </fieldset>
+
+            <input type="button" value="Button">
+            <input type="reset" value="Reset Button">
+            <input type="submit" value="Submit Button">
+        </form>
+    </div>
+    <div data-role="footer" data-position="fixed">
+        <h1>BRACERO</h1>
+    </div>
+</div>
+</body>
+</html>

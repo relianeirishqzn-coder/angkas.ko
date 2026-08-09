@@ -1,0 +1,11 @@
+{
+  "name": "13-jqmform",
+  "displayName": "JQM Form",
+  "version": "1.0.0",
+  "private": true,
+  "cordova": {
+    "platforms": [
+      "android"
+    ]
+  }
+}
