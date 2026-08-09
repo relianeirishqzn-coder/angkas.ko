@@ -1,0 +1,11 @@
+{
+  "name": "9-jqmwidgetpanel",
+  "displayName": "JQM Panel",
+  "version": "1.0.0",
+  "private": true,
+  "cordova": {
+    "platforms": [
+      "android"
+    ]
+  }
+}

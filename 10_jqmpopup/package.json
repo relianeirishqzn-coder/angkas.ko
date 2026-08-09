@@ -1,0 +1,11 @@
+{
+  "name": "10-jqmpopup",
+  "displayName": "JQM Popup",
+  "version": "1.0.0",
+  "private": true,
+  "cordova": {
+    "platforms": [
+      "android"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Mobile Popoup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/themes/default/jquery.mobile-1.4.5.min.css"/>
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+<div data-role="page">
+    <div data-role="header" data-position="fixed">
+        <a href="index.html" class="ui-btn ui-corner-all ui-icon-back ui-btn-icon-left">Back</a>
+        <h1>jQM Popoup</h1>
+    </div>
+    <div role="main" class="ui-content">
+        <h2>Popoup Basic</h2>
+        <a href="#popupbasic" data-rel="popup" class="ui-btn" data-transition="pop">Basic Popup</a>
+        <div data-role="popup" id="popupbasic">
+            <p>This is a completely basic popup, no options set.</p>
+        </div>
+    </div>
+    <div data-role="footer" data-position="fixed">
+        <h1>Footer Inline</h1>
+    </div>
+</div>
+</body>
+</html>

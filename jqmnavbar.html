@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Navbar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/themes/default/jquery.mobile-1.4.5.min.css"/>
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+<div data-role="page" id="page1">
+    <div data-role="header">
+        <h1>Navbar</h1>
+        <div data-role="navbar">
+            <ul>
+                <li><a href="#" data-icon="home" class="ui-btn-active ui-state-persist">Home</a></li>
+                <li><a href="#page2" data-icon="camera">Camera</a></li>
+            </ul>
+        </div>
+    </div>
+    <div role="main" class="ui-content">
+        <h2>Page 1</h2>
+        <p>Your content Here</p>
+    </div>
+    <div data-role="footer" data-position="fixed">
+        <h1>Footer Inline</h1>
+    </div>
+</div>
+
+<div data-role="page" id="page2">
+    <div data-role="header">
+        <h1>Navbar</h1>
+        <div data-role="navbar">
+            <ul>
+                <li><a href="#page1" data-icon="home">Home</a></li>
+                <li><a href="#" data-icon="camera" class="ui-btn-active ui-state-persist">Camera</a></li>
+            </ul>
+        </div>
+    </div>
+    <div role="main" class="ui-content">
+        <h2>Page2</h2>
+        <p>Your content Here</p>
+    </div>
+    <div data-role="footer" data-position="fixed">
+        <h1>Footer Inline</h1>
+    </div>
+</div>
+</body>
+</html>

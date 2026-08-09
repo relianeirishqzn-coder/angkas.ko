@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets"
+    xmlns:gap="http://phonegap.com/ns/1.0"
+    id="com.phonegap.jqmcss.jqmpopup"
+    versionCode="1"
+    version="1.0">
+
+    <name> JQM Popup</name>
+    <description> JQM Popup</description>
+
+    <author href="google.com" email="test@gmail.com">
+        MCC BSIT DEPARTMENT
+    </author>
+
+    <icon src="icon.png"/>
+
+    <content src="index.html" />
+    <preference name="android-minSdkVersion" value="24" />
+    <preference name="android-targetSdkVersion" value="34" />
+    <preference name="AndroidXEnabled" value="true" />
+    <preference name="Orientation" value="portrait" />
+
+    <platform name="android"/>
+
+    <preference name="phonegap-version" value="cli-6.5.0" />
+</widget>

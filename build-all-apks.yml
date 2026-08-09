@@ -1,0 +1,85 @@
+name: Build All 9 JQM APKs
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - 5_jqmcollapsible
+          - 6_jqmpopupimage
+          - 7_jqmlistview
+          - 8_jqmwidgetnavbar
+          - 9_jqmwidgetpanel
+          - 10_jqmpopup
+          - 11_jqmtable
+          - 12_jqmwidget
+          - 13_jqmform
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install required Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Install Cordova CLI
+        run: npm install -g cordova
+
+      # The original template (index.html etc.) references jQuery and
+      # jQuery Mobile as *local* files (js/jquery.js, js/jquery.mobile-
+      # 1.4.5.min.js, css/themes/default/jquery.mobile-1.4.5.min.css) --
+      # exactly like the old PhoneGap/Cordova CLI 6.5.0 workflow this
+      # was originally written for. We fetch those exact files into
+      # those exact paths here at build time, so the final APK is fully
+      # self-contained and works offline (no CDN needed on the phone).
+      - name: Fetch jQuery / jQuery Mobile vendor files
+        working-directory: apps/${{ matrix.app }}/www
+        run: |
+          mkdir -p js css/themes/default
+          curl -sL https://code.jquery.com/jquery-1.11.3.min.js -o js/jquery.js
+          curl -sL https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js -o js/jquery.mobile-1.4.5.min.js
+          curl -sL https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css -o css/themes/default/jquery.mobile-1.4.5.min.css
+
+      - name: Add Android platform
+        working-directory: apps/${{ matrix.app }}
+        run: cordova platform add android
+
+      - name: Build debug APK
+        working-directory: apps/${{ matrix.app }}
+        run: cordova build android --debug
+
+      - name: Locate the APK
+        id: find_apk
+        working-directory: apps/${{ matrix.app }}
+        run: |
+          APK_PATH=$(find platforms/android -name "*.apk" | head -n 1)
+          echo "Found APK at: $APK_PATH"
+          echo "apk_path=apps/${{ matrix.app }}/$APK_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-apk
+          path: ${{ steps.find_apk.outputs.apk_path }}

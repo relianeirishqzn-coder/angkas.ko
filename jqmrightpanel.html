@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/themes/default/jquery.mobile-1.4.5.min.css"/>
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+<div data-role="page" id="page1">
+    <div data-role="panel" id="pushpanel" data-position="right" data-display="push">
+        <p>Right Aligned and push mode of display</p>
+        <a href="#" class="ui-btn" data-rel="close">Close</a>
+    </div>
+    <div data-role="panel" id="revealpanel" data-position="right" data-display="reveal">
+        <p>Right Aligned and reveal mode of display</p>
+        <a href="#" class="ui-btn" data-rel="close">Close</a>
+    </div>
+    <div data-role="panel" id="overlaypanel" data-position="right" data-display="overlay">
+        <p>Right Aligned and overlay mode of display</p>
+        <a href="#" class="ui-btn" data-rel="close">Close</a>
+    </div>
+
+    <div data-role="header">
+        <h1>Panel</h1>
+    </div>
+    <div role="main" class="ui-content">
+        <h2>Right Aligned Panel</h2>
+        <p>Your Content Here</p>
+        <a href="#pushpanel" class="ui-btn">Push Panel</a>
+        <a href="#revealpanel" class="ui-btn">Reveal Panel</a>
+        <a href="#overlaypanel" class="ui-btn">Overlay Panel</a>
+    </div>
+    <div data-role="footer" data-position="fixed">
+        <h4>Mobile Application Development</h4>
+    </div>
+</div>
+</body>
+</html>

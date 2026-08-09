@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Mobile Collapsible Set</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/themes/default/jquery.mobile-1.4.5.min.css"/>
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+<div data-role="page">
+    <div data-role="header" data-position="fixed">
+        <a href="index.html" class="ui-btn ui-corner-all ui-icon-back ui-btn-icon-left">Back</a>
+        <h1>jQM Collapsible Set</h1>
+    </div>
+    <div role="main" class="ui-content">
+        <h2>Collapsible Set (Accordion)</h2>
+        <div data-role="collapsibleset" data-theme="a">
+            <div data-role="collapsible" data-collapsed="false">
+                <h2>Section One</h2>
+                <p>Content for section one.</p>
+            </div>
+            <div data-role="collapsible">
+                <h2>Section Two</h2>
+                <p>Content for section two.</p>
+            </div>
+            <div data-role="collapsible">
+                <h2>Section Three</h2>
+                <p>Content for section three.</p>
+            </div>
+        </div>
+    </div>
+    <div data-role="footer" data-position="fixed">
+        <h4>Mobile Application Development</h4>
+    </div>
+</div>
+</body>
+</html>

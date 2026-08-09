@@ -1,0 +1,11 @@
+{
+  "name": "8-jqmwidgetnavbar",
+  "displayName": "JQM Navbar",
+  "version": "1.0.0",
+  "private": true,
+  "cordova": {
+    "platforms": [
+      "android"
+    ]
+  }
+}
